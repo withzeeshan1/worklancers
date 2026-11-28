@@ -5,12 +5,14 @@
 
 // Content Security Policy: only the site's own files may load or run.
 // - Outside services the browser may contact: Web3Forms (contact forms), Google reCAPTCHA
-//   (only its /recaptcha/ paths, loaded once a visitor starts filling in a form) and, only when
-//   VITE_CF_ANALYTICS_TOKEN is set, Cloudflare Web Analytics (cookie-free visitor counts).
+//   (only its /recaptcha/ paths, loaded once a visitor starts filling in a form), YouTube's
+//   privacy-enhanced player (the home-page video, framed only once it scrolls into view) and, only
+//   when VITE_CF_ANALYTICS_TOKEN is set, Cloudflare Web Analytics (cookie-free visitor counts).
 // - style-src-elem 'self' blocks injected <style> blocks; style-src-attr allows the inline
 //   style attributes set by the animation library. style-src is the fallback for older browsers.
 const recaptchaScripts = 'https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/';
 const recaptchaFrames = 'https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/';
+const youtubePlayer = 'https://www.youtube-nocookie.com'; // src/components/VideoShowcase.jsx
 const analyticsScript = 'https://static.cloudflareinsights.com';
 const analyticsConnect = 'https://cloudflareinsights.com';
 
@@ -27,7 +29,7 @@ export function securityHeadersFor(env = {}) {
     "font-src 'self'",
     `connect-src 'self' https://api.web3forms.com https://www.google.com/recaptcha/${analytics ? ` ${analyticsConnect}` : ''}`,
     "media-src 'self'", // the intro video (public/video/)
-    `frame-src ${recaptchaFrames}`,
+    `frame-src ${recaptchaFrames} ${youtubePlayer}`,
     "worker-src 'none'",
     "manifest-src 'self'",
     "object-src 'none'",
@@ -40,10 +42,11 @@ export function securityHeadersFor(env = {}) {
 }
 
 // Browser features the site never needs are switched off for it and anything embedded in it.
-// autoplay=(self): the intro video starts as soon as a visitor clicks "Watch video" (never on its own,
-// browsers still require that click before playing sound).
+// autoplay: the site itself (the intro video starts as soon as a visitor clicks "Watch video") and the
+// YouTube player, which starts muted when the home-page video section scrolls into view. Browsers
+// still only allow sound after the visitor clicks.
 const permissionsPolicy = [
-  'accelerometer=()', 'autoplay=(self)', 'bluetooth=()', 'browsing-topics=()', 'camera=()', 'display-capture=()',
+  'accelerometer=()', `autoplay=(self "${youtubePlayer}")`, 'bluetooth=()', 'browsing-topics=()', 'camera=()', 'display-capture=()',
   'geolocation=()', 'gyroscope=()', 'hid=()', 'idle-detection=()', 'magnetometer=()', 'microphone=()',
   'midi=()', 'payment=()', 'publickey-credentials-get=()', 'screen-wake-lock=()', 'serial=()', 'usb=()',
   'xr-spatial-tracking=()',

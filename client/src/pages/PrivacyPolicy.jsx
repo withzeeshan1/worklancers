@@ -8,7 +8,7 @@ import { recaptchaEnabled } from '../services/recaptcha';
 import { formatDate } from '../utils/format';
 
 // Change this date whenever the policy text changes.
-const UPDATED = '2026-11-25';
+const UPDATED = '2026-11-29';
 
 // The parts about reCAPTCHA and analytics only appear when those are switched on in the settings,
 // so the policy always describes what the site really does.
@@ -57,6 +57,7 @@ const sections = [
         <li><strong className="text-fg">Google (Gmail)</strong>, which stores our email.</li>
         <li><strong className="text-fg">WhatsApp (Meta)</strong>, if you choose to contact us on WhatsApp.</li>
         <li><strong className="text-fg">Hostinger</strong>, which hosts this website.</li>
+        <li><strong className="text-fg">YouTube (Google)</strong>, which plays the video on our home page. Its privacy-enhanced player only loads when that section comes into view; YouTube then receives your IP address and browser details. Google&rsquo;s <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className={link}>Privacy Policy</a> applies.</li>
         {recaptcha && <li><strong className="text-fg">Google reCAPTCHA</strong>, which checks form submissions for spam. Google&rsquo;s <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className={link}>Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer" className={link}>Terms of Service</a> apply.</li>}
         {analytics && <li><strong className="text-fg">Cloudflare</strong>, which provides our visitor statistics.</li>}
       </ul>
@@ -64,7 +65,7 @@ const sections = [
     </>
   ) },
   { id: 'cookies', title: 'Cookies', body: (
-    <p>This website doesn&rsquo;t use advertising or tracking cookies. To stop a form being sent twice by accident, your browser keeps a note of when you last sent one; it contains no personal information and disappears when you close the tab.{recaptcha && ' Google reCAPTCHA may set its own cookies to tell people and bots apart.'}</p>
+    <p>This website doesn&rsquo;t use advertising or tracking cookies. To stop a form being sent twice by accident, your browser keeps a note of when you last sent one; it contains no personal information and disappears when you close the tab. The YouTube video on our home page may store data in your browser once it plays, as YouTube&rsquo;s player needs it.{recaptcha && ' Google reCAPTCHA may set its own cookies to tell people and bots apart.'}</p>
   ) },
   { id: 'how-long-we-keep-it', title: 'How long we keep it', body: (
     <p>We keep enquiries while we need them to reply and follow up, and delete them within two years of our last contact unless you become a client. For clients, we keep project records for as long as our contract and the law require.</p>

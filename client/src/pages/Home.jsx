@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { website, faqPage, videoObject } from '../seo/schema';
 import WatchVideo from '../components/WatchVideo';
+import VideoShowcase from '../components/VideoShowcase';
 import Reveal from '../components/Reveal';
 import Counter from '../components/Counter';
 import HeroVisual from '../components/HeroVisual';
@@ -84,6 +85,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* VIDEO (YouTube): plays muted when scrolled into view, visitors turn the sound on */}
+      <VideoShowcase
+        id="video"
+        videoId="uyoWKaTNODY"
+        title="Worklancer | Builds the Tech that Grows your Business"
+        poster={introVideo.wide.poster}
+        eyebrow="Watch"
+        heading={<>See Worklancer <em className="accent text-gradient">in 31 seconds</em></>}
+        text="Websites, mobile apps, custom software and AI automation from one team, with real client projects that are live today."
+      />
 
       {/* SERVICES BENTO */}
       <Section>
