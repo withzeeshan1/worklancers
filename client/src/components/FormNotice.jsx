@@ -7,7 +7,7 @@ import { recaptchaEnabled } from '../services/recaptcha';
 export default function FormNotice({ className = '' }) {
   const link = 'underline underline-offset-2 transition hover:text-fg';
   return (
-    <p className={`text-center text-[11px] leading-relaxed text-muted ${className}`}>
+    <p className={`text-center text-xs leading-relaxed text-muted ${className}`}>
       We only use your details to reply to your enquiry. See our <Link to="/privacy-policy" className={link}>Privacy Policy</Link>.
       {recaptchaEnabled() && (
         <>

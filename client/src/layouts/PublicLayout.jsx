@@ -38,6 +38,8 @@ export default function PublicLayout() {
   const [landingPath] = useState(pathname);
   // The project popup and the social bar both sit on the left; the bar steps aside while the popup is open.
   const [popupOpen, setPopupOpen] = useState(false);
+  // The popup also waits while the phone menu is open, so it never covers the menu's links.
+  const [menuOpen, setMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
@@ -48,7 +50,7 @@ export default function PublicLayout() {
         <Helmet><script type="application/ld+json">{JSON.stringify(organization())}</script></Helmet>
         <div className="flex min-h-screen flex-col">
           <m.div className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-to-r from-violet-500 via-fuchsia-400 to-sky-400" style={{ scaleX: progress }} aria-hidden="true" />
-          <Navbar />
+          <Navbar onMenuChange={setMenuOpen} />
           {/* overflow-x-clip: elements waiting to slide in from the side must not make phones scroll sideways
               (clip, unlike hidden, leaves vertical overflow and the sticky header alone) */}
           <m.main key={pathname} className="flex-1 overflow-x-clip" initial={pathname === landingPath ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
@@ -58,7 +60,7 @@ export default function PublicLayout() {
           <Footer />
           <WhatsAppButton />
           <SocialSidebar hidden={popupOpen} />
-          <ProjectPopup onVisibleChange={setPopupOpen} />
+          <ProjectPopup paused={menuOpen} onVisibleChange={setPopupOpen} />
           <Analytics />
         </div>
       </MotionConfig>

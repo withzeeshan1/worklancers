@@ -6,6 +6,9 @@ import { Logo } from './Navbar';
 import SocialIcons from './SocialIcons';
 
 const year = new Date().getFullYear();
+// Footer links get 4px of extra tap room above and below (easier to hit with a finger), cancelled by
+// an equal negative margin so the spacing on screen stays exactly the same.
+const tap = 'inline-flex -my-1 py-1';
 const company = [['/about', 'About'], ['/team', 'Our Team'], ['/#audit', 'Free Website Audit'], ['/portfolio', 'Work'], ['/blog', 'Blog'], ['/contact', 'Contact']];
 
 export default function Footer() {
@@ -26,14 +29,14 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-muted">Services</h2>
           <ul className="space-y-2.5 text-sm">
-            {services.map((s) => <li key={s.slug}><Link to={`/services/${s.slug}`} className="text-ink transition hover:text-fg">{s.title}</Link></li>)}
-            <li><Link to="/custom-software" className="text-ink transition hover:text-fg">Custom Software</Link></li>
+            {services.map((s) => <li key={s.slug}><Link to={`/services/${s.slug}`} className={`${tap} text-ink transition hover:text-fg`}>{s.title}</Link></li>)}
+            <li><Link to="/custom-software" className={`${tap} text-ink transition hover:text-fg`}>Custom Software</Link></li>
           </ul>
         </div>
         <div className="lg:col-span-3">
           <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-muted">Company</h2>
           <ul className="space-y-2.5 text-sm">
-            {company.map(([to, l]) => <li key={to}><Link to={to} className="group inline-flex items-center gap-1 text-ink transition hover:text-fg">{l}<ArrowUpRight size={13} className="opacity-0 transition group-hover:opacity-100" /></Link></li>)}
+            {company.map(([to, l]) => <li key={to}><Link to={to} className={`${tap} group items-center gap-1 text-ink transition hover:text-fg`}>{l}<ArrowUpRight size={13} className="opacity-0 transition group-hover:opacity-100" /></Link></li>)}
           </ul>
         </div>
       </div>
@@ -42,7 +45,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-muted sm:px-6 lg:px-8">
           <p>© {year} {SITE.name}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link to="/privacy-policy" className="transition hover:text-fg">Privacy Policy</Link>
+            <Link to="/privacy-policy" className={`${tap} transition hover:text-fg`}>Privacy Policy</Link>
             <p>{SITE.tagline}</p>
           </div>
         </div>

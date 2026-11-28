@@ -10,7 +10,8 @@ import { primeRecaptcha } from '../services/recaptcha';
 
 export const AUDIT_SERVICE = 'Free Website Audit';
 
-const field = 'w-full rounded-xl border border-line bg-white/[0.03] px-4 py-3 text-sm text-fg placeholder:text-muted/70 transition focus:border-violet-500/60 focus:bg-white/[0.05] focus:outline-none focus:ring-4 focus:ring-violet-500/10';
+// 16px text on touch screens: iPhone Safari zooms into any form field with smaller text when it's tapped.
+const field = 'w-full rounded-xl border border-line bg-white/[0.03] px-4 py-3 text-sm text-fg [@media(pointer:coarse)]:text-base placeholder:text-muted/70 transition focus:border-violet-500/60 focus:bg-white/[0.05] focus:outline-none focus:ring-4 focus:ring-violet-500/10';
 
 // Low-friction first step: three fields, no budget or long description required.
 export default function AuditForm({ dark = false }) {

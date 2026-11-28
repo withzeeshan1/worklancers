@@ -46,10 +46,11 @@ const write = (store, key, value) => { try { window[store].setItem(key, String(v
 const isTyping = () => document.activeElement?.matches?.('input, textarea, select, [contenteditable="true"]');
 
 // `onVisibleChange(visible)`: lets the layout move other left-side elements (the social bar) out of the way.
-export default function ProjectPopup({ onVisibleChange }) {
+// `paused`: hides the card for a while (the phone menu is open); it comes back afterwards.
+export default function ProjectPopup({ onVisibleChange, paused = false }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const visible = open && !HIDDEN_ON.includes(pathname);
+  const visible = open && !paused && !HIDDEN_ON.includes(pathname);
   useEffect(() => { onVisibleChange?.(visible); }, [visible, onVisibleChange]);
   const pathRef = useRef(pathname);
   const spentRef = useRef(0); // ms on the site so far

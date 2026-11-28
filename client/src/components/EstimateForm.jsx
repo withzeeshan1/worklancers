@@ -11,7 +11,8 @@ import { budgets } from '../services/content';
 
 export const SOFTWARE_SERVICE = 'Custom Software Development';
 
-const field = 'mt-1 w-full rounded-xl border border-line bg-white/[0.03] px-4 py-3 text-sm text-fg placeholder:text-muted/70 transition focus:border-violet-500/60 focus:bg-white/[0.05] focus:outline-none focus:ring-4 focus:ring-violet-500/10';
+// 16px text on touch screens: iPhone Safari zooms into any form field with smaller text when it's tapped.
+const field = 'mt-1 w-full rounded-xl border border-line bg-white/[0.03] px-4 py-3 text-sm text-fg [@media(pointer:coarse)]:text-base placeholder:text-muted/70 transition focus:border-violet-500/60 focus:bg-white/[0.05] focus:outline-none focus:ring-4 focus:ring-violet-500/10';
 
 function Err({ e }) {
   return e ? <p className="mt-1 text-xs text-red-300" role="alert">{e.message}</p> : null;

@@ -64,16 +64,19 @@ export default function WatchVideo({ className = '' }) {
         Watch video <span className="font-normal text-slate-300">0:{INTRO_VIDEO.seconds}</span>
       </button>
 
-      {/* The player is placed at the end of the page (portal), so the hero's animations can't offset it. */}
+      {/* The player is placed at the end of the page (portal), so the hero's animations can't offset it.
+          The larger top padding keeps a strip free for the close button, so it never covers the video's own
+          controls (on iPhones it sat on the volume button). The video is sized to the visible screen height
+          (dvh) as well as the width, so it also fits on a phone held sideways. */}
       {inBrowser && createPortal(
         <AnimatePresence>
           {video && (
             <m.div key="intro-video" ref={dialogRef} role="dialog" aria-modal="true" aria-label="Worklancer in 31 seconds"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
-              onClick={close} className="fixed inset-0 z-[70] grid place-items-center bg-black/85 p-4 backdrop-blur-sm sm:p-10">
+              onClick={close} className="fixed inset-0 z-[70] grid place-items-center bg-black/85 px-4 pb-4 pt-20 backdrop-blur-sm sm:px-10 sm:pb-10 sm:pt-24">
               <m.div initial={{ scale: 0.94, y: 24 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 12 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}
                 onClick={(e) => e.stopPropagation()}
-                className={`relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_40px_120px_-20px_rgb(139_92_246/0.5)] ${version === 'tall' ? 'aspect-[9/16] h-[min(82vh,calc((100vw-2rem)*16/9))]' : 'aspect-video w-full max-w-6xl'}`}>
+                className={`relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_40px_120px_-20px_rgb(139_92_246/0.5)] ${version === 'tall' ? 'aspect-[9/16] h-[min(calc(100dvh-6rem),calc((100vw-2rem)*16/9))]' : 'aspect-video w-[min(100%,72rem,calc((100dvh-6rem)*16/9))] sm:w-[min(100%,72rem,calc((100dvh-8.5rem)*16/9))]'}`}>
                 <video ref={videoRef} src={video.src} poster={video.poster} controls autoPlay playsInline className="h-full w-full bg-black" />
               </m.div>
               <button ref={closeRef} type="button" onClick={close} aria-label="Close video"
