@@ -45,9 +45,12 @@ const read = (store, key) => { try { return Number(window[store].getItem(key)) |
 const write = (store, key, value) => { try { window[store].setItem(key, String(value)); } catch { /* storage unavailable */ } };
 const isTyping = () => document.activeElement?.matches?.('input, textarea, select, [contenteditable="true"]');
 
-export default function ProjectPopup() {
+// `onVisibleChange(visible)`: lets the layout move other left-side elements (the social bar) out of the way.
+export default function ProjectPopup({ onVisibleChange }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const visible = open && !HIDDEN_ON.includes(pathname);
+  useEffect(() => { onVisibleChange?.(visible); }, [visible, onVisibleChange]);
   const pathRef = useRef(pathname);
   const spentRef = useRef(0); // ms on the site so far
   useEffect(() => { pathRef.current = pathname; }, [pathname]);
@@ -83,7 +86,7 @@ export default function ProjectPopup() {
 
   return (
     <AnimatePresence>
-      {open && !HIDDEN_ON.includes(pathname) && (
+      {visible && (
         <m.aside key="project-popup" role="dialog" aria-labelledby="project-popup-title"
           initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}
           className="fixed inset-x-3 bottom-3 z-[55] overflow-hidden rounded-xl2 border border-white/10 bg-card/95 shadow-2xl shadow-black/60 backdrop-blur-xl sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[390px]">

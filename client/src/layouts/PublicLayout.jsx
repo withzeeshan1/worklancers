@@ -8,6 +8,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
 import ProjectPopup from '../components/ProjectPopup';
+import SocialSidebar from '../components/SocialSidebar';
 import Analytics from '../components/Analytics';
 import { organization } from '../seo/schema';
 
@@ -35,6 +36,8 @@ export default function PublicLayout() {
   // (better for search engines and loading speed); later page changes still fade in.
   // (The page the visitor landed on is shown immediately; pages they navigate to fade in.)
   const [landingPath] = useState(pathname);
+  // The project popup and the social bar both sit on the left; the bar steps aside while the popup is open.
+  const [popupOpen, setPopupOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
@@ -54,7 +57,8 @@ export default function PublicLayout() {
           </m.main>
           <Footer />
           <WhatsAppButton />
-          <ProjectPopup />
+          <SocialSidebar hidden={popupOpen} />
+          <ProjectPopup onVisibleChange={setPopupOpen} />
           <Analytics />
         </div>
       </MotionConfig>

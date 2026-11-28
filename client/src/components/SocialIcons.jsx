@@ -28,15 +28,16 @@ const brands = {
     ) },
 };
 
-export default function SocialIcons({ className = '' }) {
+// `vertical`: a column (the fixed left-side bar), icons nudge right on hover instead of up.
+export default function SocialIcons({ className = '', vertical = false }) {
   return (
-    <ul className={`flex flex-wrap gap-2.5 ${className}`}>
+    <ul className={`flex gap-2.5 ${vertical ? 'flex-col' : 'flex-wrap'} ${className}`}>
       {SOCIALS.map(({ name, url }) => {
         const b = brands[name];
         return (
           <li key={name}>
             <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Worklancer on ${name}`} title={name} style={{ background: b.background }}
-              className={`grid h-10 w-10 place-items-center overflow-hidden rounded-full shadow-lg shadow-black/30 transition duration-300 hover:-translate-y-1 hover:scale-105 ${b.ring || ''} ${b.glow}`}>
+              className={`grid h-10 w-10 place-items-center overflow-hidden rounded-full shadow-lg shadow-black/30 transition duration-300 hover:scale-105 ${vertical ? 'hover:translate-x-1' : 'hover:-translate-y-1'} ${b.ring || ''} ${b.glow}`}>
               {b.icon}
             </a>
           </li>
