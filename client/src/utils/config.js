@@ -17,5 +17,14 @@ export const SITE = {
   // Get it from Cloudflare: Analytics & Logs > Web Analytics > Add a site.
   cfAnalyticsToken: (import.meta.env.VITE_CF_ANALYTICS_TOKEN || '').trim(),
 };
+// Official social profiles: shown as icons in the footer and listed for Google as the
+// company's own profiles (schema "sameAs"). Icons for each `name` live in components/SocialIcons.jsx.
+export const SOCIALS = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/worklancer.org/' },
+  { name: 'Facebook', url: 'https://www.facebook.com/worklancer.org' },
+  { name: 'Instagram', url: 'https://www.instagram.com/worklancerorg/' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@worklancer.org' },
+];
+
 export const whatsappLink = (text = 'Hello Worklancer, I would like to discuss a project.') =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;

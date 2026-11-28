@@ -1,6 +1,6 @@
 // Structured data (schema.org JSON-LD) so search engines understand who Worklancer is
 // and can show rich results (FAQs, breadcrumbs, articles).
-import { SITE } from '../utils/config';
+import { SITE, SOCIALS } from '../utils/config';
 
 export const BRAND = 'Worklancer';
 export const siteUrl = (path = '') => `${SITE.url.replace(/\/$/, '')}${path === '/' ? '' : path}`;
@@ -21,6 +21,7 @@ export function organization() {
     telephone: `+${SITE.whatsapp}`,
     address: { '@type': 'PostalAddress', addressCountry: 'PK' },
     areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
+    sameAs: SOCIALS.map((s) => s.url),
     knowsAbout: ['Web development', 'Custom software development', 'Mobile app development', 'UI/UX design', 'Search engine optimization', 'E-commerce development', 'AI automation', 'CRM development and integration'],
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: `+${SITE.whatsapp}`, availableLanguage: ['English', 'Urdu'] },
   };

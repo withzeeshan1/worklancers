@@ -3,6 +3,7 @@ import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { SITE, whatsappLink } from '../utils/config';
 import { services } from '../services/content';
 import { Logo } from './Navbar';
+import SocialIcons from './SocialIcons';
 
 const year = new Date().getFullYear();
 const company = [['/about', 'About'], ['/team', 'Our Team'], ['/#audit', 'Free Website Audit'], ['/portfolio', 'Work'], ['/blog', 'Blog'], ['/contact', 'Contact']];
@@ -19,6 +20,8 @@ export default function Footer() {
             <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-ink transition hover:border-white/20 hover:text-fg"><Mail size={15} /> {SITE.email}</a>
             <a href={whatsappLink()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-ink transition hover:border-white/20 hover:text-fg"><MessageCircle size={15} /> WhatsApp</a>
           </div>
+          <h2 className="mb-3 mt-8 text-xs font-medium uppercase tracking-[0.2em] text-muted">Follow us</h2>
+          <SocialIcons />
         </div>
         <div className="lg:col-span-4">
           <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-muted">Services</h2>
