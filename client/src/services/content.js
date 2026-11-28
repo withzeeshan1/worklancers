@@ -371,6 +371,15 @@ export const whyChoose = [
   { title: 'Built for growth', text: 'Solutions that scale with your business.' },
 ];
 
+// The 31-second ad behind the home page "Watch video" button (files in public/video/).
+// Wide screens get the 16:9 version, phones held upright the vertical one.
+// File names carry a version (v1): give a new video a new name so browsers don't keep the old one cached.
+export const introVideo = {
+  wide: { src: '/video/worklancer-intro-v1.mp4', poster: '/video/worklancer-intro-v1.webp' },
+  tall: { src: '/video/worklancer-intro-v1-vertical.mp4', poster: '/video/worklancer-intro-v1-vertical.webp' },
+  seconds: 31,
+};
+
 // Real testimonials only. Leave empty until genuine client feedback is available.
 export const testimonials = [];
 

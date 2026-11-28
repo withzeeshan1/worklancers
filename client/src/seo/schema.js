@@ -27,6 +27,21 @@ export function organization() {
   };
 }
 
+// A video on the page, so Google can show it in search results (thumbnail, length).
+export function videoObject({ name, description, src, poster, seconds, uploadDate }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name,
+    description,
+    thumbnailUrl: siteUrl(poster),
+    contentUrl: siteUrl(src),
+    uploadDate,
+    duration: `PT${seconds}S`,
+    publisher: { '@id': ORG_ID() },
+  };
+}
+
 export function website() {
   return { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${siteUrl()}/#website`, name: BRAND, url: siteUrl('/'), publisher: { '@id': ORG_ID() }, inLanguage: 'en' };
 }

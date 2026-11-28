@@ -26,7 +26,7 @@ export function securityHeadersFor(env = {}) {
     "img-src 'self' data:",
     "font-src 'self'",
     `connect-src 'self' https://api.web3forms.com https://www.google.com/recaptcha/${analytics ? ` ${analyticsConnect}` : ''}`,
-    "media-src 'none'",
+    "media-src 'self'", // the intro video (public/video/)
     `frame-src ${recaptchaFrames}`,
     "worker-src 'none'",
     "manifest-src 'self'",
@@ -40,8 +40,10 @@ export function securityHeadersFor(env = {}) {
 }
 
 // Browser features the site never needs are switched off for it and anything embedded in it.
+// autoplay=(self): the intro video starts as soon as a visitor clicks "Watch video" (never on its own,
+// browsers still require that click before playing sound).
 const permissionsPolicy = [
-  'accelerometer=()', 'autoplay=()', 'bluetooth=()', 'browsing-topics=()', 'camera=()', 'display-capture=()',
+  'accelerometer=()', 'autoplay=(self)', 'bluetooth=()', 'browsing-topics=()', 'camera=()', 'display-capture=()',
   'geolocation=()', 'gyroscope=()', 'hid=()', 'idle-detection=()', 'magnetometer=()', 'microphone=()',
   'midi=()', 'payment=()', 'publickey-credentials-get=()', 'screen-wake-lock=()', 'serial=()', 'usb=()',
   'xr-spatial-tracking=()',

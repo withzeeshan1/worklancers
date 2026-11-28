@@ -89,9 +89,10 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
 </IfModule>
 
-# Cache hashed build assets and images for a year; always re-check the HTML.
+# Cache hashed build assets, images and videos for a year; always re-check the HTML.
+# (Videos have a version in their name, e.g. worklancer-intro-v1.mp4: a new video gets a new name.)
 <IfModule mod_headers.c>
-  <FilesMatch "\\.(js|css|svg|png|jpg|jpeg|webp|woff2)$">
+  <FilesMatch "\\.(js|css|svg|png|jpg|jpeg|webp|woff2|mp4)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\\.html$">

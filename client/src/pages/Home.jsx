@@ -2,7 +2,8 @@ import { m } from 'framer-motion';
 import { Check, ArrowRight, ArrowUpRight, MessageCircle, X, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
-import { website, faqPage } from '../seo/schema';
+import { website, faqPage, videoObject } from '../seo/schema';
+import WatchVideo from '../components/WatchVideo';
 import Reveal from '../components/Reveal';
 import Counter from '../components/Counter';
 import HeroVisual from '../components/HeroVisual';
@@ -14,7 +15,7 @@ import ProjectCard from '../components/ProjectCard';
 import Faq from '../components/Faq';
 import CtaBanner from '../components/CtaBanner';
 import { Button, Eyebrow, Section, SectionHeading } from '../components/ui';
-import { services, projects, faqs, processSteps, technologies, whyChoose, testimonials, painPoints, guarantees } from '../services/content';
+import { services, projects, faqs, processSteps, technologies, whyChoose, testimonials, painPoints, guarantees, introVideo } from '../services/content';
 import { whatsappLink } from '../utils/config';
 
 // Bento layout: which service cards are wide on large screens. With 7 services plus the audit card,
@@ -26,7 +27,11 @@ export default function Home() {
 
   return (
     <>
-      <Seo path="/" description="Worklancer is a software house in Pakistan building websites, custom software, mobile apps and AI automation for businesses worldwide. Free website audit." jsonLd={[website(), faqPage(faqs)]} />
+      <Seo path="/" description="Worklancer is a software house in Pakistan building websites, custom software, mobile apps and AI automation for businesses worldwide. Free website audit." jsonLd={[website(), faqPage(faqs), videoObject({
+        name: 'Worklancer in 31 seconds',
+        description: 'Websites, mobile apps, custom software, e-commerce, SEO and AI automation from one team, with real client projects. Get a free website audit at worklancer.org.',
+        src: introVideo.wide.src, poster: introVideo.wide.poster, seconds: introVideo.seconds, uploadDate: '2026-11-29T12:00:00+05:00',
+      })]} />
       {/* HERO */}
       <section className="relative -mt-24 overflow-hidden pt-24">
         <FadeImage priority src="/images/hero-code.webp" overlay="bg-gradient-to-b from-black/70 via-black/55 to-black/70" position="center 40%" />
@@ -55,6 +60,7 @@ export default function Home() {
           <m.div initial={{ y: 16 }} animate={{ y: 0 }} transition={{ delay: 1, duration: 0.6 }} className="mt-10 flex flex-wrap justify-center gap-3">
             <Button to="/contact" className="!px-8 !py-4 !text-base ring-1 ring-white/20">Start a project <ArrowUpRight size={16} className="transition group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" /></Button>
             <Button href={whatsappLink()} variant="light" className="!px-8 !py-4 !text-base font-semibold shadow-lg shadow-black/30"><MessageCircle size={18} className="text-[#1DA851]" /> Talk on WhatsApp</Button>
+            <WatchVideo />
           </m.div>
           <m.ul initial={{ y: 8 }} animate={{ y: 0 }} transition={{ delay: 1.2 }} className="mt-8 flex flex-wrap justify-center gap-2 text-sm text-slate-200">
             {['Fixed-price quotes', 'Reply within 24h', 'You own the code'].map((t) => <li key={t} className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3.5 py-1.5 backdrop-blur-md"><Check size={15} className="text-emerald-400" />{t}</li>)}
