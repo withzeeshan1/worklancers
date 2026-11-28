@@ -87,7 +87,7 @@ export default function Team() {
           <Reveal><p className="text-xl font-medium text-fg sm:text-2xl">({everyone.length} people, one team)</p></Reveal>
           <Reveal delay={0.1}>
             <p className="border-l-2 border-violet-500 pl-6 text-xl leading-relaxed text-ink sm:text-2xl">
-              Websites, custom software, mobile apps, UI/UX design, SEO, digital marketing and AI automation, all delivered by one coordinated team.
+              Websites, custom software, mobile apps, UI/UX design, SEO, digital marketing, CRM and AI automation, all delivered by one coordinated team.
             </p>
           </Reveal>
         </div>

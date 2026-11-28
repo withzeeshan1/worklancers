@@ -13,6 +13,9 @@ import { serviceIcons } from '../utils/icons';
 import { services, serviceSeo, serviceDetails } from '../services/content';
 import { whatsappLink } from '../utils/config';
 
+// "CRM Development & Integration" -> "CRM development & integration" (keeps CRM, AI, SEO in capitals).
+const lowerKeepAcronyms = (text) => text.split(' ').map((w) => (w === w.toUpperCase() ? w : w.toLowerCase())).join(' ');
+
 function List({ title, items }) {
   return (
     <div className="spotlight h-full rounded-xl2 border border-line bg-card p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-primary/40">
@@ -33,13 +36,15 @@ export default function ServiceDetail() {
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   const Icon = serviceIcons[service.icon];
-  const related = services.filter((s) => s.slug !== slug).slice(0, 3);
+  const related = service.related
+    ? service.related.map((r) => services.find((s) => s.slug === r)).filter(Boolean)
+    : services.filter((s) => s.slug !== slug).slice(0, 3);
   const details = serviceDetails[service.slug];
   return (
     <>
       <Seo title={serviceSeo[service.slug]?.title || service.title} description={serviceSeo[service.slug]?.description || service.description} path={`/services/${service.slug}`} image={service.image}
         jsonLd={[serviceSchema({ name: service.title, description: service.description, path: `/services/${service.slug}`, offers: service.subs }), breadcrumbs([['Home', '/'], ['Services', '/services'], [service.title, `/services/${service.slug}`]]), ...(details ? [faqPage(details.faqs)] : [])]} />
-      <PageHeader image={service.image} eyebrow="Service" title={service.title} text={service.description}>
+      <PageHeader image={service.image} overlay={service.headerOverlay} eyebrow="Service" title={service.title} text={service.description}>
         <div className="flex flex-wrap items-center gap-4">
           <m.span initial={{ rotate: -20, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', delay: 0.4 }}
             className="grid h-14 w-14 place-items-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/30"><Icon size={26} aria-hidden="true" /></m.span>
@@ -82,7 +87,7 @@ export default function ServiceDetail() {
       {details && (
         <>
           <Section className="section-alt">
-            <SectionHeading eyebrow="Process" title={`How we deliver ${service.title.toLowerCase()}`} text="A clear, step-by-step process so you always know what happens next." />
+            <SectionHeading eyebrow="Process" title={`How we deliver ${lowerKeepAcronyms(service.title)}`} text="A clear, step-by-step process so you always know what happens next." />
             <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {details.process.map(([title, text], i) => (
                 <Reveal as="li" key={title} delay={i * 0.08} className="h-full">

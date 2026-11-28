@@ -17,8 +17,9 @@ import { Button, Eyebrow, Section, SectionHeading } from '../components/ui';
 import { services, projects, faqs, processSteps, technologies, whyChoose, testimonials, painPoints, guarantees } from '../services/content';
 import { whatsappLink } from '../utils/config';
 
-// Bento layout: which service cards are wide on large screens.
-const wide = [0, 3];
+// Bento layout: which service cards are wide on large screens. With 7 services plus the audit card,
+// these four wide cards fill four full rows of three columns with no gaps.
+const wide = [0, 3, 5, 6];
 
 export default function Home() {
   const featured = projects.filter((p) => p.isFeatured);

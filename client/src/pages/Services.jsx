@@ -8,10 +8,17 @@ import CtaBanner from '../components/CtaBanner';
 import { Button, PageHeader, Section, SectionHeading } from '../components/ui';
 import { services } from '../services/content';
 
+// The last card stretches to fill its row, so an odd service count never leaves an empty gap
+// (2 columns on tablets, 3 on desktops). With 3 cards in the last row it stays normal size.
+const lastCardSpan = [
+  services.length % 2 ? 'sm:col-span-2' : '',
+  ['lg:col-span-1', 'lg:col-span-3', 'lg:col-span-2'][services.length % 3],
+].join(' ');
+
 export default function Services() {
   return (
     <>
-      <Seo title="Web, App & Software Development Services" path="/services" description="Web development, custom software, mobile apps, UI/UX & branding, SEO, e-commerce and AI automation services. One team, fixed-price quotes, delivered on time." jsonLd={breadcrumbs([['Home', '/'], ['Services', '/services']])} />
+      <Seo title="Web, App & Software Development Services" path="/services" description="Web development, custom software, mobile apps, UI/UX, SEO, e-commerce, CRM and AI automation services. One team, fixed-price quotes, delivered on time." jsonLd={breadcrumbs([['Home', '/'], ['Services', '/services']])} />
       <PageHeader eyebrow="What we do" title="Services Built Around One Goal: Growing Your Business" text="Pick one service or let one team handle everything, from the first sketch to your thousandth customer.">
         <div className="flex flex-wrap gap-4">
           <Button to="/contact">Get a Free Quote <ArrowRight size={16} /></Button>
@@ -20,7 +27,10 @@ export default function Services() {
       </PageHeader>
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => <Reveal key={s.slug} delay={(i % 3) * 0.1} className="h-full"><ServiceCard service={s} /></Reveal>)}
+          {services.map((s, i) => {
+            const isLastWide = i === services.length - 1 && services.length % 3 !== 0;
+            return <Reveal key={s.slug} delay={(i % 3) * 0.1} className={`h-full ${i === services.length - 1 ? lastCardSpan : ''}`}><ServiceCard service={s} featured={isLastWide} /></Reveal>;
+          })}
         </div>
       </Section>
       <Section className="section-alt">

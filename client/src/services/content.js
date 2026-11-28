@@ -29,7 +29,17 @@ export const services = [
     description: 'Practical AI tools and automation that save time and reduce manual work.',
     subs: ['AI Chatbots', 'AI Agents', 'Business Automation', 'AI-powered Solutions'],
     features: ['Chatbots for support and lead capture', 'Workflow automation', 'Custom AI integrations', 'Process analysis'],
-    benefits: ['Less repetitive work', 'Faster response to customers', 'Smarter operations'] },
+    benefits: ['Less repetitive work', 'Faster response to customers', 'Smarter operations'],
+    related: ['crm-development', 'web-development', 'digital-marketing-seo'] },
+  // `headerOverlay` (optional): a stronger shade on the page banner, because this photo is bright white.
+  // Remove it if you replace the photo with a darker one.
+  { slug: 'crm-development', image: '/images/code-laptop.webp', headerOverlay: 'bg-gradient-to-r from-surface via-surface/85 to-surface/50', title: 'CRM Development & Integration', icon: 'Contact',
+    description: 'CRM setup, customisation and custom CRM software that keeps every lead, deal and customer in one place.',
+    subs: ['HubSpot', 'Zoho CRM', 'Salesforce', 'GoHighLevel', 'SuiteCRM', 'EspoCRM', 'Custom CRM Development'],
+    features: ['Sales pipelines and deal stages built around your process', 'Website form, email and WhatsApp integration', 'Data migration from spreadsheets or another CRM', 'Automated follow-ups, reminders and reports'],
+    benefits: ['No more forgotten leads', 'A clear view of every deal and customer', 'Less manual data entry for your team'],
+    // "Services that pair well" on this service's page (defaults to the first three other services).
+    related: ['ai-automation', 'digital-marketing-seo', 'web-development'] },
 ];
 
 // Real client projects. `image` = screenshot in public/images/projects (leave empty to show a branded cover).
@@ -352,7 +362,7 @@ export const processSteps = [
   { title: 'Support', text: 'We help you maintain and grow after launch.' },
 ];
 
-export const technologies = ['React', 'Node.js', 'MongoDB', 'Express', 'WordPress', 'Shopify', 'React Native', 'Figma', 'Tailwind CSS', 'WooCommerce'];
+export const technologies = ['React', 'Node.js', 'MongoDB', 'Express', 'WordPress', 'Shopify', 'React Native', 'Figma', 'Tailwind CSS', 'WooCommerce', 'HubSpot', 'Salesforce', 'Zoho CRM'];
 
 export const whyChoose = [
   { title: 'End-to-end delivery', text: 'Design, development, marketing and automation from one team.' },
@@ -389,6 +399,7 @@ export const serviceSeo = {
   'digital-marketing-seo': { title: 'SEO & Digital Marketing Services', description: 'SEO, Google Ads, social media marketing and content marketing that bring qualified traffic and measurable results. Digital marketing services by Worklancer.' },
   'ecommerce-solutions': { title: 'Shopify & WooCommerce Store Development', description: 'Online stores built on Shopify and WooCommerce with payment gateways, product setup and fast checkout. E-commerce development by Worklancer.' },
   'ai-automation': { title: 'AI Chatbots & Business Automation Services', description: 'AI chatbots, AI agents and workflow automation that cut manual work and answer customers 24/7. Practical AI solutions from Worklancer.' },
+  'crm-development': { title: 'CRM Development & Integration Services', description: 'HubSpot, Zoho, Salesforce, GoHighLevel, SuiteCRM and EspoCRM setup, plus custom CRM development. Pipelines, automation and data migration by Worklancer.' },
 };
 
 // Long-form copy for each service page: intro, who it's for, how we deliver, and service FAQs.
@@ -506,6 +517,26 @@ export const serviceDetails = {
       { q: 'Is my business data safe?', a: 'We design solutions so that only the information needed is shared with AI services, and we can keep sensitive data inside your own systems. We discuss data handling with you before building.' },
       { q: 'Will AI replace my staff?', a: 'Our goal is to remove repetitive work, not people. Automation frees your team for the work that needs a human, such as sales conversations and customer care.' },
       { q: 'Which tools can you connect?', a: 'We commonly connect websites, WhatsApp, email, Google Sheets, CRMs and payment tools. If a tool has an API, we can usually integrate it.' },
+    ],
+  },
+  'crm-development': {
+    intro: [
+      'When leads live in inboxes, WhatsApp chats and spreadsheets, some of them are always forgotten. A CRM puts every lead, deal and customer conversation in one place, so your team knows exactly who to call next and nothing slips through. We set up, customise and connect CRMs that your sales and support teams actually use, not just pay for.',
+      'We work with HubSpot, Zoho CRM, Salesforce and GoHighLevel, and with the open-source SuiteCRM and EspoCRM for businesses that want the CRM on their own server. Every project starts with how your team sells today: we design the pipeline stages, fields and automations around that process, connect your website forms, email and WhatsApp, and move your existing data across cleanly.',
+      'When an off-the-shelf CRM does not fit, we build one. Loomy360, in our portfolio, brings CRM, e-signatures, booking, invoicing and proposals together under one shared client list, so we know what it takes to design CRM software that stays simple as the business grows.',
+    ],
+    idealFor: ['Businesses tracking leads in spreadsheets, inboxes or WhatsApp chats', 'Sales teams that need clear pipelines, follow-up reminders and reports', 'Companies already paying for HubSpot, Zoho or Salesforce without getting full value from it', 'Businesses with a unique process that needs a custom CRM'],
+    process: [
+      ['Process mapping', 'We learn how leads arrive, how your team follows up and closes deals, and which reports you need, then recommend the right CRM or a custom build.'],
+      ['Setup & customisation', 'We configure pipelines, fields, user roles and dashboards, or design and build a custom CRM around your workflow.'],
+      ['Integration & migration', 'We connect your website forms, email, WhatsApp and other tools, and import your existing contacts and deals cleanly.'],
+      ['Training & support', 'We train your team, document how everything works and stay available to adjust the CRM as your business grows.'],
+    ],
+    faqs: [
+      { q: 'Which CRM is right for my business?', a: 'It depends on your team size, budget and sales process. HubSpot and Zoho CRM suit most small and medium businesses, Salesforce suits larger sales teams with complex needs, GoHighLevel suits agencies and marketing-led businesses, and SuiteCRM or EspoCRM suit companies that want an open-source CRM on their own server. We recommend the simplest option that fits.' },
+      { q: 'Can you move our data from spreadsheets or another CRM?', a: 'Yes. We clean and import your contacts, companies, deals and notes from spreadsheets or your current CRM, and check the results with you before going live.' },
+      { q: 'Can the CRM connect to our website, WhatsApp and email?', a: 'Yes. We connect website forms, email, WhatsApp and the other tools you use, so new leads are added automatically and every conversation is saved to the customer record.' },
+      { q: 'Should we use a ready-made CRM or build a custom one?', a: 'A ready-made CRM is faster and cheaper to start with and suits most businesses. A custom CRM makes sense when your process is unusual, you want to avoid per-user monthly fees, or the CRM needs to be part of your own product. We explain the trade-offs before you decide.' },
     ],
   },
 };

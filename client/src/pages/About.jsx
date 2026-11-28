@@ -7,7 +7,7 @@ import { PageHeader, Section, SectionHeading } from '../components/ui';
 import { whyChoose } from '../services/content';
 
 const values = [['Reliability', Shield, 'We deliver what we promise, on time.'], ['Collaboration', Users, 'We work with you, not just for you.'], ['Quality', Layers, 'Clean, maintainable work in every project.'], ['Innovation', Sparkles, 'We adopt modern tools where they add value.']];
-const expertise = ['Web & MERN development', 'Custom software & SaaS', 'Mobile apps with React Native', 'UI/UX and brand design', 'SEO and digital marketing', 'Shopify and WooCommerce', 'AI chatbots and automation', 'APIs & integrations'];
+const expertise = ['Web & MERN development', 'Custom software & SaaS', 'Mobile apps with React Native', 'UI/UX and brand design', 'SEO and digital marketing', 'Shopify and WooCommerce', 'AI chatbots and automation', 'CRM setup & custom CRMs', 'APIs & integrations'];
 
 export default function About() {
   return (

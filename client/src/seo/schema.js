@@ -21,7 +21,7 @@ export function organization() {
     telephone: `+${SITE.whatsapp}`,
     address: { '@type': 'PostalAddress', addressCountry: 'PK' },
     areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
-    knowsAbout: ['Web development', 'Custom software development', 'Mobile app development', 'UI/UX design', 'Search engine optimization', 'E-commerce development', 'AI automation'],
+    knowsAbout: ['Web development', 'Custom software development', 'Mobile app development', 'UI/UX design', 'Search engine optimization', 'E-commerce development', 'AI automation', 'CRM development and integration'],
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: `+${SITE.whatsapp}`, availableLanguage: ['English', 'Urdu'] },
   };
 }
