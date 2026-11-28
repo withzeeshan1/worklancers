@@ -16,9 +16,10 @@ import { getRecaptchaToken, recaptchaEnabled } from './recaptcha';
 // A real visitor is never stuck: if reCAPTCHA can't load (ad blocker, network) or rejects them,
 // the form hands their message over to WhatsApp instead of losing the lead.
 
-const LABELS = { fullName: 'Name', email: 'Email', phone: 'Phone', companyName: 'Company', service: 'Service', budget: 'Budget', description: 'Details' };
+// `source` says where the visitor started, e.g. 'popup' when they came from the project card (ProjectPopup).
+const LABELS = { fullName: 'Name', email: 'Email', phone: 'Phone', companyName: 'Company', service: 'Service', budget: 'Budget', description: 'Details', source: 'Source' };
 // Maximum length per field; one-line fields also lose line breaks (prevents email header injection).
-const LIMITS = { fullName: 100, email: 254, phone: 30, companyName: 120, service: 120, budget: 60, description: 4000 };
+const LIMITS = { fullName: 100, email: 254, phone: 30, companyName: 120, service: 120, budget: 60, description: 4000, source: 40 };
 const MULTILINE = new Set(['description']);
 const MIN_FILL_MS = 2500;
 const THROTTLE_MS = 30000;
@@ -39,7 +40,12 @@ function toText(lead) {
 }
 
 const lastSentAt = () => { try { return Number(sessionStorage.getItem(THROTTLE_KEY)) || 0; } catch { return 0; } };
-const markSent = () => { try { sessionStorage.setItem(THROTTLE_KEY, String(Date.now())); } catch { /* storage unavailable */ } };
+// Remembered across visits too, so the project popup never shows to someone who already contacted us.
+export const LEAD_SENT_KEY = 'wl:leadSent';
+const markSent = () => {
+  try { sessionStorage.setItem(THROTTLE_KEY, String(Date.now())); } catch { /* storage unavailable */ }
+  try { localStorage.setItem(LEAD_SENT_KEY, String(Date.now())); } catch { /* storage unavailable */ }
+};
 
 /**
  * @param payload form values; may include `form` (reCAPTCHA action name, e.g. 'contact'),

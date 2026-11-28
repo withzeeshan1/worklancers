@@ -30,7 +30,7 @@ export default function Contact() {
   const onSubmit = async (values) => {
     setStatus(null);
     try {
-      const result = await submitLead({ ...values, form: 'contact', startedAt });
+      const result = await submitLead({ ...values, form: 'contact', startedAt, source: state?.source });
       setStatus({ ok: true, result });
       reset();
     } catch (e) {
