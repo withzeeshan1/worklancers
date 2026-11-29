@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import { Check, ArrowRight, ArrowUpRight, MessageCircle, X, Sparkles } from 'lucide-react';
+import { Check, ArrowRight, ArrowUpRight, MessageCircle, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { website, faqPage, videoObject } from '../seo/schema';
@@ -12,6 +12,7 @@ import HeroTitle from '../components/HeroTitle';
 import AuditSection from '../components/AuditSection';
 import FadeImage from '../components/FadeImage';
 import ServiceCard from '../components/ServiceCard';
+import { AuditPreview, PreviewStage } from '../components/ServicePreview';
 import ProjectCard from '../components/ProjectCard';
 import Faq from '../components/Faq';
 import CtaBanner from '../components/CtaBanner';
@@ -105,12 +106,12 @@ export default function Home() {
             <Reveal key={s.slug} delay={(i % 3) * 0.08} className={`h-full ${wide.includes(i) ? 'lg:col-span-2' : ''}`}><ServiceCard service={s} featured={wide.includes(i)} /></Reveal>
           ))}
           <Reveal delay={0.16} className="h-full">
-            <a href="#audit" className="spotlight group flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-xl2 border border-violet-500/30 bg-gradient-to-br from-violet-600/20 via-card to-card p-7">
-              <Sparkles className="text-violet-300" aria-hidden="true" />
-              <div>
-                <h3 className="text-xl">Not sure where to start?</h3>
-                <p className="mt-2 text-sm text-muted">Get a free audit of your current website with practical fixes.</p>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-violet-300">Get my free audit <ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
+            <a href="#audit" className="spotlight group relative flex h-full flex-col overflow-hidden rounded-xl2 border border-violet-500/35 bg-card transition duration-300 hover:-translate-y-1 hover:border-violet-400/60 hover:shadow-[0_30px_60px_-30px_rgb(139_92_246/0.45)]">
+              <PreviewStage><AuditPreview /></PreviewStage>
+              <div className="flex flex-1 flex-col p-6 pt-5">
+                <h3 className="text-lg leading-snug sm:text-xl">Not sure where to start?</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">Get a free audit of your current website with practical fixes.</p>
+                <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-medium text-violet-300">Get my free audit <ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
               </div>
             </a>
           </Reveal>
