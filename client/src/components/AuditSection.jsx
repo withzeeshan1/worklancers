@@ -1,11 +1,11 @@
 import { m } from 'framer-motion';
 import { Check } from 'lucide-react';
+import { auditChecks } from '../services/content';
 import Reveal from './Reveal';
 import AuditForm from './AuditForm';
 import { Eyebrow } from './ui';
 import FadeImage from './FadeImage';
 
-const checks = ['Speed & mobile experience', 'Google visibility (SEO basics)', 'Design, trust & clear call-to-action', 'Quick wins you can apply yourself'];
 
 // Glass card with the free-audit pitch and form. Reused on several pages.
 export default function AuditSection({ title = "Find out why your website isn't bringing you customers" }) {
@@ -22,7 +22,7 @@ export default function AuditSection({ title = "Find out why your website isn't 
             <h2 className="text-3xl sm:text-5xl">{title}</h2>
             <p className="mt-4 leading-relaxed text-muted">Send us your link. Within 24 hours you will get a short, plain-language report on what's holding your site back and how to fix it, even if you never hire us.</p>
             <ul className="mt-6 space-y-3 text-ink">
-              {checks.map((t, i) => (
+              {auditChecks.map((t, i) => (
                 <m.li key={t} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.1 }} className="flex items-center gap-3">
                   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-violet-500/20 ring-1 ring-violet-400/30"><Check size={13} className="text-violet-300" /></span>{t}
                 </m.li>

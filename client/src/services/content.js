@@ -1,5 +1,12 @@
 // Demo content layer. Shapes mirror the planned REST API so it can be swapped for Axios calls.
 export const services = [
+  // AI first: it's the service clients ask about most, so it leads every list (home, Services page, footer, forms).
+  { slug: 'ai-automation', image: '/images/ai.webp', title: 'AI & Automation', icon: 'Bot',
+    description: 'Practical AI tools and automation that save time and reduce manual work.',
+    subs: ['AI Chatbots', 'AI Agents', 'Business Automation', 'AI-powered Solutions'],
+    features: ['Chatbots for support and lead capture', 'Workflow automation', 'Custom AI integrations', 'Process analysis'],
+    benefits: ['Less repetitive work', 'Faster response to customers', 'Smarter operations'],
+    related: ['crm-development', 'web-development', 'digital-marketing-seo'] },
   { slug: 'web-development', image: '/images/code-closeup.webp', title: 'Web Development', icon: 'Code2',
     description: 'Fast, secure and scalable websites and web applications built around your business goals.',
     subs: ['WordPress Development', 'MERN Stack Development', 'Custom Website Development', 'E-commerce Website Development', 'Web Applications'],
@@ -25,12 +32,6 @@ export const services = [
     subs: ['Shopify Development', 'WooCommerce Development', 'Online Store Development'],
     features: ['Product and inventory setup', 'Payment gateway integration', 'Checkout optimization', 'Store customization'],
     benefits: ['Sell around the clock', 'Smooth buying experience', 'Easy store management'] },
-  { slug: 'ai-automation', image: '/images/ai.webp', title: 'AI & Automation', icon: 'Bot',
-    description: 'Practical AI tools and automation that save time and reduce manual work.',
-    subs: ['AI Chatbots', 'AI Agents', 'Business Automation', 'AI-powered Solutions'],
-    features: ['Chatbots for support and lead capture', 'Workflow automation', 'Custom AI integrations', 'Process analysis'],
-    benefits: ['Less repetitive work', 'Faster response to customers', 'Smarter operations'],
-    related: ['crm-development', 'web-development', 'digital-marketing-seo'] },
   // `headerOverlay` (optional): a stronger shade on the page banner, because this photo is bright white.
   // Remove it if you replace the photo with a darker one.
   { slug: 'crm-development', image: '/images/code-laptop.webp', headerOverlay: 'bg-gradient-to-r from-surface via-surface/85 to-surface/50', title: 'CRM Development & Integration', icon: 'Contact',
@@ -41,6 +42,9 @@ export const services = [
     // "Services that pair well" on this service's page (defaults to the first three other services).
     related: ['ai-automation', 'digital-marketing-seo', 'web-development'] },
 ];
+
+// What the free website audit looks at (audit section and the home page's audit card).
+export const auditChecks = ['Speed & mobile experience', 'Google visibility (SEO basics)', 'Design, trust & clear call-to-action', 'Quick wins you can apply yourself'];
 
 // Real client projects. `image` = screenshot in public/images/projects (leave empty to show a branded cover).
 // `type` groups the portfolio: 'web' (websites & web apps) or 'mobile' (mobile apps & games).

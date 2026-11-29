@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import { Check, ArrowRight, ArrowUpRight, MessageCircle, X } from 'lucide-react';
+import { Check, ArrowRight, ArrowUpRight, MessageCircle, ScanSearch, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { website, faqPage, videoObject } from '../seo/schema';
@@ -12,17 +12,19 @@ import HeroTitle from '../components/HeroTitle';
 import AuditSection from '../components/AuditSection';
 import FadeImage from '../components/FadeImage';
 import ServiceCard from '../components/ServiceCard';
-import { AuditPreview, PreviewStage } from '../components/ServicePreview';
+import { CardDecor, Checklist, IconBadge } from '../components/ServiceCard';
+import { serviceCardClass } from '../utils/serviceStyle';
 import ProjectCard from '../components/ProjectCard';
 import Faq from '../components/Faq';
 import CtaBanner from '../components/CtaBanner';
 import { Button, Eyebrow, Section, SectionHeading } from '../components/ui';
-import { services, projects, faqs, processSteps, technologies, whyChoose, testimonials, painPoints, guarantees, introVideo } from '../services/content';
+import { services, projects, faqs, processSteps, technologies, whyChoose, testimonials, painPoints, guarantees, introVideo, auditChecks } from '../services/content';
 import { whatsappLink } from '../utils/config';
 
-// Bento layout: which service cards are wide on large screens. With 7 services plus the audit card,
-// these four wide cards fill four full rows of three columns with no gaps.
-const wide = [0, 3, 5, 6];
+// Bento layout: which service cards are wide on large screens. With 7 services plus the audit card
+// (also wide), every row of three columns has one wide and one narrow card, and the wide one
+// alternates sides row by row: AI (left), Branding (right), Marketing (left), audit card (right).
+const wide = [0, 3, 4];
 
 export default function Home() {
   const featured = projects.filter((p) => p.isFeatured);
@@ -105,13 +107,20 @@ export default function Home() {
           {services.map((s, i) => (
             <Reveal key={s.slug} delay={(i % 3) * 0.08} className={`h-full ${wide.includes(i) ? 'lg:col-span-2' : ''}`}><ServiceCard service={s} featured={wide.includes(i)} /></Reveal>
           ))}
-          <Reveal delay={0.16} className="h-full">
-            <a href="#audit" className="spotlight group relative flex h-full flex-col overflow-hidden rounded-xl2 border border-violet-500/35 bg-card transition duration-300 hover:-translate-y-1 hover:border-violet-400/60 hover:shadow-[0_30px_60px_-30px_rgb(139_92_246/0.45)]">
-              <PreviewStage><AuditPreview /></PreviewStage>
-              <div className="flex flex-1 flex-col p-6 pt-5">
-                <h3 className="text-lg leading-snug sm:text-xl">Not sure where to start?</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">Get a free audit of your current website with practical fixes.</p>
-                <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-medium text-violet-300">Get my free audit <ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
+          <Reveal delay={0.16} className="h-full lg:col-span-2">
+            <a href="#audit" style={{ '--accent': '168 85 247' }} className={`${serviceCardClass} border-violet-500/35 bg-gradient-to-br from-violet-600/20 via-card to-card`}>
+              <CardDecor icon={ScanSearch} wide />
+              <span className="absolute right-6 top-6 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">Free · Reply in 24h</span>
+              <div className="relative flex flex-1 flex-col lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-8">
+                <div className="flex flex-1 flex-col">
+                  <IconBadge icon={ScanSearch} badge="from-violet-500 to-sky-500" />
+                  <h3 className="mt-auto pt-7 text-xl sm:pt-10 sm:text-2xl">Not sure where to start?</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted sm:text-[15px]">Get a free audit of your current website with practical fixes.</p>
+                  <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgb(139_92_246/0.9)] transition group-hover:bg-violet-400">
+                    Get my free audit <ArrowRight size={16} className="transition group-hover:translate-x-1" />
+                  </span>
+                </div>
+                <Checklist title="What we check" items={auditChecks} />
               </div>
             </a>
           </Reveal>

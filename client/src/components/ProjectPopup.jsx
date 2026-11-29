@@ -32,11 +32,11 @@ const promises = [
 // [button text, service pre-selected on the contact form] (must match the form's options)
 const serviceTitle = (slug) => services.find((s) => s.slug === slug)?.title;
 const choices = [
+  ['AI & automation', serviceTitle('ai-automation')],
   ['Website', serviceTitle('web-development')],
   ['Mobile app', serviceTitle('mobile-app-development')],
   ['Custom software', 'Custom Software Development'],
   ['CRM', serviceTitle('crm-development')],
-  ['AI & automation', serviceTitle('ai-automation')],
   ['Something else', 'Other'],
 ];
 
