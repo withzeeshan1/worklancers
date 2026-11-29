@@ -42,11 +42,13 @@ export function securityHeadersFor(env = {}) {
 }
 
 // Browser features the site never needs are switched off for it and anything embedded in it.
-// autoplay: the site itself (the intro video starts as soon as a visitor clicks "Watch video") and the
-// YouTube player, which starts muted when the home-page video section scrolls into view. Browsers
-// still only allow sound after the visitor clicks.
+// autoplay is deliberately not listed: the browser default lets the site itself autoplay (the intro
+// video after "Watch video") and hand it only to iframes that ask with allow="autoplay" (the YouTube
+// player in VideoShowcase, which starts muted). frame-src above limits which iframes can exist at all.
+// Naming YouTube here would need a quoted origin, and Hostinger serves quotes in .htaccess with their
+// backslashes, which breaks the whole header (see scripts/sync-security-headers.mjs).
 const permissionsPolicy = [
-  'accelerometer=()', `autoplay=(self "${youtubePlayer}")`, 'bluetooth=()', 'browsing-topics=()', 'camera=()', 'display-capture=()',
+  'accelerometer=()', 'bluetooth=()', 'browsing-topics=()', 'camera=()', 'display-capture=()',
   'geolocation=()', 'gyroscope=()', 'hid=()', 'idle-detection=()', 'magnetometer=()', 'microphone=()',
   'midi=()', 'payment=()', 'publickey-credentials-get=()', 'screen-wake-lock=()', 'serial=()', 'usb=()',
   'xr-spatial-tracking=()',
